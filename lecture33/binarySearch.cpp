@@ -1,39 +1,27 @@
 #include <iostream>
-using namespace std;
+#include <iterator>
+#include <cassert>
 
-bool binarySearch(int *arr, int s, int e , int k) {
-
-    //base case
-    if(s>e){
-        return false;
-    }
-    int mid = s + (e-s)/2;
-
-    if(arr[mid] == k){
-        return true;
-    }
-
-    else if(arr[mid]<k){
-        return binarySearch(arr, mid + 1 , e , k);
-    }
-    else{
-        return binarySearch(arr, s , mid - 1 , k);
-    }
+// The input is sorted in ascending order. Both endpoints are inclusive.
+bool binarySearch(const int *arr, int first, int last, int target) {
+    if (first > last) return false;
+    const int mid = first + (last - first) / 2;
+    if (arr[mid] == target) return true;
+    if (arr[mid] < target) return binarySearch(arr, mid + 1, last, target);
+    return binarySearch(arr, first, mid - 1, target);
 }
 
+template <std::size_t N>
+bool contains(const int (&values)[N], int target) {
+    return binarySearch(values, 0, static_cast<int>(N) - 1, target);
+}
 
-int main(){
-
-    int arr[5] = {1,2,3,4,5};
-    int s  = 0;
-    int e = sizeof(arr)/sizeof(arr[0]);
-    int k = 3 ;
-    bool ans = binarySearch( arr,s , e, k);
-    if(ans == true){
-        cout<<"present";
-    }
-    else{
-        cout<<"not present";
-    }
-
+int main() {
+    const int values[] = {1, 2, 3, 4, 5};
+    assert(contains(values, 1));
+    assert(contains(values, 5));
+    assert(!contains(values, 0));
+    assert(!contains(values, 6));
+    assert(!binarySearch(values, 0, -1, 3));
+    std::cout << (contains(values, 3) ? "present" : "not present");
 }
