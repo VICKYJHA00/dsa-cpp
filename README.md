@@ -26,6 +26,21 @@
 
 <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
 
+## Start here · Trace a recursive binary search
+
+Try [Lecture 33](lecture33/binarySearch.cpp) with a C++17 compiler. Run these commands from the repository root in Bash or Fish.
+
+```sh
+g++ -std=c++17 -Wall -Wextra lecture33/binarySearch.cpp -o ./search-demo
+./search-demo
+```
+
+Expect `present` for 3 in `[1, 2, 3, 4, 5]`. Before printing, the demo checks the first and last elements, misses on both sides, and an empty interval.
+
+**Why search for 6?** Both endpoints are inclusive. Starting at indices 0–4, the search examines indices 2, 3 and 4. The next interval starts at 5 and ends at 4, so recursion stops before reading index 5. Starting with the array length as the last index would allow an invalid read.
+
+Each call discards about half the sorted range. Time and recursive stack space both grow as O(log n). As an exercise, replace the recursive calls with a loop and rerun the same assertions.
+
 ## `$ whoami --dsa`
 
 This repository is my **engineering journal** for Data Structures and Algorithms.
